@@ -1,0 +1,14 @@
+# Branch and identity rules
+
+1. Set a root person (G0). A generation is the number of eligible parent-child edges from that root, not an estimated date interval.
+2. Default branch interval is three: G3 is up to eight ancestral positions; G6 is up to 64; G9 is up to 512. These are theoretical slots, not discovered people or necessarily distinct branches.
+3. At each branch boundary open a research unit for every identified ancestor already linked in the chosen graph. Every unit has a summary, dossier, immediate predecessor unit, complete occurrence path(s), cited evidence for the intervening edges, main gap and next documentary test.
+4. Preserve distinct paths to a repeated ancestor. If the same identity appears twice beneath the same preceding research unit, keep one shared unit with both paths. If reached from different preceding units, retain different unit references pointing to the same person ID and shared biography/source records. Do not merge unrelated homonyms.
+5. Default graph traverses documented biological parentage. Optionally analyze probable edges in a labeled conditional view; mark all dependent paths provisional. Retain other parentage types in canonical records and profiles; do not silently treat an adoption, step relationship or uncertain candidate as biological.
+6. Never create fictitious missing ancestors to fill slots. Record gaps attached to the last identified occurrence and the concrete research question. No empty research directories.
+7. For each research unit trace direct parents as far as the document chain supports. Identify siblings, half-siblings, parents' siblings and relevant collateral relatives where useful to proof; document all children of the relevant couple, including infant deaths. Further descendant or collateral expansion requires a reason.
+8. After any accepted change in ancestry, traverse all paths again, including repeated ancestors. Check every boundary and later generation, regenerate the units, and explicitly reconcile stale references or branch assignments. Retain the former reference and reason for reassignment.
+9. Use permanent IDs for identity, not display names or branch labels. Branch identifiers derive from the root and sequence of branch heads; changing a root or correcting topology may change those identifiers. Never use a person's mutable name as their canonical key.
+10. Report depth, occurrence positions, unique people, gaps, provisional paths and shared ancestors separately. Do not rank branches by ancestor count alone or imply a relationship coefficient from a repeated name.
+
+Example: fictional root P000001 has two paths to P000008 at G3. This is two positions, one identity, and (within the same predecessor research unit) one unit with two recorded paths. See [synthetic example](../examples/synthetic.json).

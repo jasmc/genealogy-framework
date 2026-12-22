@@ -1,4 +1,12 @@
-# Mandatory agent protocol
+# Genealogy Framework — global agent instructions
+
+This is an instructional, provider-agnostic repository for genealogical AI research. The operator supplies an AI provider and explicitly authorizes tools and private data access. The Python toolkit is optional; the methodology is mandatory.
+
+## Load and route
+
+Always read [rules/CORE.md](rules/CORE.md), [rules/BRANCHES.md](rules/BRANCHES.md), [rules/EVIDENCE.md](rules/EVIDENCE.md) and [rules/OPERATIONS.md](rules/OPERATIONS.md). These are the normative shared rules; [docs/RESEARCH_STANDARD.md](docs/RESEARCH_STANDARD.md) explains them in detail. Select a role from [agents/README.md](agents/README.md) and only the task-relevant skills from [skills/README.md](skills/README.md). Follow the applicable [research workflow](workflows/README.md) and copy [templates](templates/README.md) to the authorized private project. Roles are portable prompts, not automatically installed agents. Never infer provider/tool availability or permission from the repository alone.
+
+## Mandatory agent protocol
 
 This repository is generic software; never place a real genealogy, archive scans, actual personal identifiers, contact details, private URLs or credentials in it. Use fictional examples only. Work on real datasets outside this repository, with explicit authorization and location.
 

@@ -1,5 +1,7 @@
 # Genealogical research standard
 
+Normative reusable rules are in [rules/CORE.md](../rules/CORE.md), with [branch rules](../rules/BRANCHES.md), [evidence rules](../rules/EVIDENCE.md) and [operations rules](../rules/OPERATIONS.md). Use the [agent roles](../agents/README.md), [skills](../skills/README.md) and [workflows](../workflows/README.md) with your own AI provider; software is optional.
+
 ## Scope and definitions
 
 A genealogy is an evidence-backed graph, not merely a rendering. The central person can change, while stable identities and sources do not. Distinguish an individual, a relationship assertion, an event, a documentary artifact, a source citation and an ancestral occurrence. Research units organize work; they do not prove a relationship.
@@ -22,7 +24,7 @@ Count parentage edges from the central person (generation 0). The default interv
 
 1. Form a focused research question and specify competing hypotheses and the discriminating record.
 2. Read current revision, existing research questions, person profiles, previous coverage, assignments and relevant branch notes.
-3. Reserve a scope: archive, record set, exact interval/folio and objective. Coordinate with others to avoid overlap. The software checks identical scope text; semantic overlap requires human/agent review.
+3. Reserve a scope: archive, record set, exact interval/folio and objective. Coordinate with others to avoid overlap. The optional software checks overlapping structured intervals within standardized archive/series IDs and identical scope text; semantic overlap still requires human/agent review.
 4. Search the relevant civil/parochial records first where appropriate, then collateral relatives, probate/notarial, census, migration, property, newspapers and other records appropriate to the jurisdiction. Do not presume all places use the same record system.
 5. Catalogue the source, retain the original where permitted, transcribe and document uncertainty. Distinguish a located catalogue from a read record.
 6. Evaluate alternatives. A negative result means only that the specified interval was searched with the stated method and quality; distinguish illegible, unavailable, partial and genuinely not found.

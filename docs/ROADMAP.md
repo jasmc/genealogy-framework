@@ -1,5 +1,9 @@
 # Development roadmap
 
+## Agent-first release
+- Portable role prompts, SKILL.md task procedures, normative rules, research workflows and templates.
+- AI provider is deliberately user-selected; no hosted automation is configured.
+
 ## v0.2: generalized research workflow
 - Canonical JSON, schema, stable identity, recursive branch derivation, evidence-linked assertions and provisional paths.
 - Original-file catalogue ingestion with checksum-addressed storage, verified backup and restoration.
@@ -9,7 +13,7 @@
 - Scoped researcher packets, model-agnostic adapter interface, reviewed proposals with optimistic record-level conflict checks and no automatic external contact.
 - Broader GEDCOM individual/family-event/adoptive subset and byte-identical recovery of the original file.
 - Offline concentric/traditional explorer, gap/ancestor/source views, session note import/export, rendering guard and mobile layout.
-- End-to-end synthetic demonstration, regression tests, package build, optional browser CI and privacy guard.
+- End-to-end synthetic demonstration, regression tests, package build, optional local browser test and privacy guard.
 
 ## Optional future extensions
 

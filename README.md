@@ -1,10 +1,56 @@
 # Genealogy Framework
 
-A local-first, evidence-first toolkit for researching ancestry from any starting person. The software is generic; **this repository contains no real family dataset**. The example is wholly fictional.
+**A provider-agnostic AI research playbook for building an evidence-based family tree from any starting person.**
 
-## Quick start
+The framework's primary purpose is to give AI agents a shared research methodology: rules, reusable skills, specialist roles, workflows and private project templates. Bring your own AI service, agent runner, or ordinary AI conversation. No hosted automation, provider credentials or personal genealogy are included.
 
-Python 3.10+; core commands use the standard library only. Run from the repository root:
+## Start here
+
+| Resource | Purpose |
+|---|---|
+| [AGENTS.md](AGENTS.md) | Mandatory instructions for all research agents |
+| [Rules](rules/CORE.md) | Evidence, identity, branches, collaboration and privacy |
+| [Agents](agents/README.md) | Nine specialist role prompts |
+| [Skills](skills/README.md) | Thirteen reusable, task-specific SKILL.md guides |
+| [Workflows](workflows/README.md) | Private project initiation, research, coordination, independent review and maintenance |
+| [Templates](templates/README.md) | Person profiles, sources, assertions, research coverage, branch dossiers and review decisions |
+| [Research Standard](docs/RESEARCH_STANDARD.md) | Full scientific/documentary rationale for the method |
+| [Optional toolkit](docs/OPERATIONS.md) | Python data handling, evidence, reconciliation, visualization and recovery |
+
+## How to use this repository with an AI service
+
+1. Give your selected agent/runtime access to this repository as reference material. Use a separate **private** location for every actual genealogy. Do not copy real data into this repository.
+2. Instruct the agent to read [AGENTS.md](AGENTS.md) and [rules/CORE.md](rules/CORE.md). Assign the relevant [role prompt](agents/README.md) and [skills](skills/README.md). Load shared rule and template references as needed.
+3. For a new genealogy, follow [Initialize a private project](workflows/initialize-project.md); specify your central person, starting documents, authorized data location and scope. Provide only authorized personal data.
+4. For further research, use the [research session](workflows/research-session.md) or [parallel branch workflow](workflows/parallel-research.md). Assign an exact question, branch, archive scope and known coverage, then use an independent [critical reviewer](agents/critical-reviewer.md) before integrating consequential claims.
+5. Keep research history and the canonical dataset current. Every session ends with evidence, precise coverage, qualitative conclusions, remaining uncertainties and the exact next action.
+
+The role prompts and skills are **provider-neutral Markdown**. Use them as direct agent instructions, or integrate them in your chosen runtime's role/skill mechanism where supported. Do not assume copying the repository automatically installs skills or launches agents. If your provider loads individual SKILL.md folders, keep the full repository available so references to shared rules and templates resolve.
+
+### Example prompts
+
+**Initialize**
+> Use AGENTS.md, the coordinator role and genealogy-project-init skill. Establish a private project with the fictional root supplied in my authorized dataset. Derive research units every three generations, preserve sources and record missing evidence. Report the first research queue.
+
+**Research**
+> Use the branch-researcher role and archive-search, source-catalogue and evidence-evaluation skills. Investigate only the assigned branch/question and agreed archive interval. Check earlier searches; preserve documentary evidence and identify the next precise record. Return a reviewed-ready proposal, not unaudited tree changes.
+
+**Review**
+> Use the critical-reviewer role independently. Examine the permitted underlying source, challenge alternate identity hypotheses and claim status, and return a claim-level accept/revise/reject decision. Keep uncertain links conditional.
+
+## Method at a glance
+
+- Every genealogy starts from a chosen central person (G0). A new unit begins every three parentage edges (G3, G6, G9, and so on), recursively.
+- Every person has a permanent identity and one biography, even if they recur through multiple ancestry paths.
+- Catalogue original documents once; distinguish literal content, interpretation, identity and evidence. Assertions carry documented, probable, unresolved or excluded status, with precise citations and rationale.
+- Record all actual research, including negative searches and exact restart positions. Rotate among neglected frontiers; prioritize weak recent links that condition extensive ancestry.
+- Different investigators can work on nonoverlapping scopes; significant new claims and merges require independent review, reconciliation and validation.
+- Never fabricate missing people, unsupported relationships, dates, source links, transcriptions or successful external actions.
+- All real genealogies, sources, working notes and generated exports remain private and separate from the framework.
+
+## Optional software
+
+Python 3.10+; core commands use the standard library only. No software installation is necessary to use the rules, agents or skills as instructions. The optional CLI implements the canonical JSON model, guarded record edits, scope coordination, proposal/review, original evidence vault, backups, GEDCOM subset interchange, and offline tree generation.
 
 ```sh
 python -m genealogy_framework --help
@@ -13,92 +59,29 @@ python -m genealogy_framework branches examples/synthetic.json --include-probabl
 python -m genealogy_framework export-html examples/synthetic.json --include-probable -o /tmp/genealogy.html
 ```
 
-Open the generated HTML locally. It offers concentric and traditional trees, branch navigation, expandable ancestry, person/event/source details, search, shared-ancestor paths, research questions and downloadable session notes. The HTML embeds the data, so keep real exports private. No server, tracking or network requests are needed; optional external source links open when clicked.
+Open the HTML locally. It embeds the entire dataset and must remain private if the input is real. It includes concentric/traditional trees, branch navigation, shared ancestral occurrences, gaps, person/source profiles, research questions and notes import/export.
 
-Optionally install in an isolated environment with `pip install -e .`; then use the `genealogy` command.
-
-## Start your own project (outside this repository)
-
-```sh
-python -m genealogy_framework init ../my-private-family/project.json --title "My genealogy"
-# Or import an existing tree (choose the root explicitly):
-python -m genealogy_framework import-gedcom /path/to/your/tree.ged ../my-private-family/imported.json --root-xref '@I1@'
-python -m genealogy_framework validate ../my-private-family/imported.json
-python -m genealogy_framework export-html ../my-private-family/imported.json --include-probable -o ../my-private-family/explorer.html
-```
-
-A new blank dataset has no root; add records following the [data model](docs/DATA_MODEL.md), then run `set-root DATA PERSON_ID`. Never use the example as a real family's database.
-
-## What makes the method different?
-
-- Every person has a permanent identity and one biography; every ancestral *occurrence* retains its distinct path.
-- Each great-grandparent starts a research unit, recursively every three generations (configurable).
-- Documented relationships are the default ancestry graph. Probable links can be explicitly included and remain labelled provisional through all dependent paths.
-- Sources support, contradict or merely mention individual assertions. Unresolved or excluded candidates never become established ancestors.
-- Open questions, scope reservations, negative research results and exact restart points are recorded separately from facts.
-- A single canonical structured JSON dataset is used; GEDCOM and visualizations are derived interchange formats.
-- Every real project is private, separate from the framework source code.
-
-## Commands
-
-| Command | Purpose |
-|---|---|
-| `init DATA` | Scaffold an empty canonical dataset |
-| `import-gedcom INPUT DATA` | Import supported records conservatively and preserve original bytes |
-| `set-root DATA PERSON` | Choose any recorded person as the center |
-| `validate DATA` | Structural checks and conservative chronology warnings |
-| `branches DATA` | Generate occurrence-aware ancestry, gaps and research units |
-| `export-html DATA -o FILE` | Offline interactive viewer |
-| `export-csv DATA -o FILE` | Ancestral occurrences and paths |
-| `export-research DATA -o DIRECTORY` | Generate shared biographies, branch summaries and dossiers, source and claim registers |
-| `next-questions DATA` | Recommend open investigations by priority, branch rotation and depth |
-| `export-gedcom DATA -o FILE` | Normalized GEDCOM subset |
-| `claim DATA QUESTION --owner NAME --scope SCOPE` | Assign a research question |
-| `log DATA QUESTION --owner NAME --coverage RANGE --method METHOD --result RESULT --next-step STEP --state STATE` | Record completed work and next step |
-
-Graph commands accept `--root`, `--interval`, `--depth`, `--include-probable`, and `--limit`. The occurrence limit is an explicit resource guard, not a methodological depth ceiling. Always narrow large pedigrees before exporting them.
-
-## Method and contribution
-
-- [Research standard](docs/RESEARCH_STANDARD.md)
-- [Data model and implementation boundaries](docs/DATA_MODEL.md)
-- [Agent operating instructions](AGENTS.md)
-- [AI roles](agents/ROLES.md)
-- [Roadmap](docs/ROADMAP.md)
-- [JSON schema](schemas/project.schema.json)
-
-Run regression tests:
-
-```sh
-python -m unittest discover -s tests -v
-```
-
-## Current scope (v0.2)
-
-The core generalized local-first workflow is implemented. GEDCOM interchange is a conservative subset, now supporting common individual/family events, explicit adoptive parentage, and framework person IDs. The original imported file is retained byte-for-byte; canonical JSON plus original files is the lossless project backup. Normalized GEDCOM export is **not** a lossless representation of arbitrary GEDCOM or the full research model (unsupported tags, some relationships and metadata remain in the canonical dataset or original). Imported claims remain probable until documentary review. No formal full GEDCOM conformance claim is made.
-
-The validator checks structure, consistency and provenance fields, not historical truth. Scope detection compares standardized archive/series IDs and inclusive numeric intervals; variant identifiers need reconciliation. Agent dispatch/review is executable and adapter-ready, but no external provider or autonomous archive crawler is included. Reviewer identity is operator-supplied, not cryptographic authentication. Private browser notes can be imported/exported but do not modify genealogy. See the roadmap for remaining production-grade interoperability, performance and platform-specific integration.
-
-## Privacy
-
-Do not commit data, original scans, transcripts, credentials, personal notes or generated real-family HTML here. Keep authentic datasets in a distinct private directory or repository with appropriate access controls. The included ignore rules help prevent mistakes but are not a security boundary. Review staged files before every commit.
-
-## Complete research workflow (v0.2)
+For the full fictional walkthrough:
 
 ```sh
 python -m examples.demo_workflow /tmp/genealogy-fictional-demo
 ```
 
-This creates a **fictional** private workspace, ingests a document, reserves an interval, creates a research packet and proposal, independently reviews the proposal, updates the canonical data, generates dossiers and an HTML explorer, and verifies a complete backup and restoration.
+The example creates a fictional workspace, ingests a document, reserves an interval, dispatches a research packet, independently records a review, applies an accepted proposal, generates dossiers and explorer, then verifies a backup and restoration.
 
-For real projects, read [Operational guide](docs/OPERATIONS.md) before importing. New commands cover:
+For real projects use the [Operational Guide](docs/OPERATIONS.md). Canonical JSON and source originals are authoritative. GEDCOM interchange is a conservative subset (not lossless for arbitrary inputs or our richer research model); the original input is preserved byte-for-byte. The operator supplies their own AI provider or adapter, as expected. Optional run-cycle orchestration requires explicit configured researcher/reviewer executables and consent to send the scoped packet; application is opt-in. The framework never automatically contacts archives or supplies API keys.
 
-- guarded record batches and revision fingerprints;
-- source ingestion, integrity checks, original GEDCOM recovery, verified backup and restore;
-- branch-reconciliation reports, explicit reviewed identity merges, evidence and common-ancestor reports;
-- structured interval reservations, previous coverage, manual consultation records;
-- model-agnostic scoped work packets, proposals, independent review, stale-record rejection and explicitly invoked local adapters.
+Local checks when desired:
 
-A work packet may contain personal data; do not transmit it without authorization. The framework does not automatically invoke an LLM, contact an archive, or send private data. An optional adapter is selected and explicitly acknowledged by the operator. Run-cycle orchestrates distinct researcher and reviewer roles using configured local executables, with application opt-in.
+```sh
+python -m unittest discover -s tests -v
+python tests/privacy_guard.py
+```
 
-The optional browser smoke test is run in CI with a Chromium installation; local Python tests and JavaScript syntax validation do not replace browser visual/accessibility testing.
+A separate optional browser smoke test exists for those who choose to install Playwright/Chromium. Passing software checks is not historical proof. There are no repository-hosted automation workflows.
+
+## Privacy and licensing
+
+This repository contains only generic instructions, supporting software, schemas and fictional fixtures. Keep real family data, archive scans, transcripts, research packets, private URLs, API keys, backups and generated personal HTML in a separate private location. Review staged files carefully; ignore patterns are not a security boundary. Historical archive rights and provider transfer permissions apply to your private data.
+
+No software/content license has been selected yet.
