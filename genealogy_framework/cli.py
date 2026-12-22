@@ -4,6 +4,9 @@ import csv
 import json
 import sys
 import shutil
+import hashlib
+import subprocess
+from . import commands
 from pathlib import Path
 from importlib.resources import files
 from .model import blank, load, save, validate, warnings, edit
@@ -41,8 +44,11 @@ def main(argv=None):
     p=sp.add_parser("log"); p.add_argument("data"); p.add_argument("question");
     for key in ("owner","coverage","method","result","next-step","state"):
         p.add_argument("--"+key,required=True)
+    commands.add_parsers(sp)
     args=parser.parse_args(argv)
     try:
+        if args.cmd in commands.COMMANDS:
+            return commands.run(args)
         if args.cmd=="init":
             if Path(args.data).exists():
                 raise ValueError("Refusing to overwrite existing dataset")
@@ -52,9 +58,11 @@ def main(argv=None):
             archive=target.with_name(target.stem+".original.ged")
             if target.exists() or archive.exists():
                 raise ValueError("Refusing to overwrite existing dataset or original")
-            data=import_text(Path(args.input).read_text(encoding="utf-8-sig"),args.title,args.root_xref)
+            raw=Path(args.input).read_bytes()
+            data=import_text(raw.decode("utf-8-sig"),args.title,args.root_xref)
+            data["import_original"]={"sha256":hashlib.sha256(raw).hexdigest(),"size":len(raw)}
             target.parent.mkdir(parents=True,exist_ok=True)
-            shutil.copyfile(args.input,archive)
+            with archive.open("xb") as stream:stream.write(raw)
             save(target,data)
             print("Original preserved:",archive,"; imported assertions remain probable.")
         elif args.cmd=="set-root":
@@ -95,7 +103,7 @@ def main(argv=None):
                 html=files("genealogy_framework").joinpath("assets/explorer.html").read_text(encoding="utf-8")
                 output(args.output,html.replace("__GENEALOGY_PAYLOAD__",payload,1))
         return 0
-    except (OSError,ValueError,TypeError,KeyError) as e:
+    except (OSError,ValueError,TypeError,KeyError,StopIteration,subprocess.SubprocessError) as e:
         print("Error:",e,file=sys.stderr)
         return 1
 

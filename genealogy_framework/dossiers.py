@@ -28,7 +28,7 @@ def write_dossiers(data, graph, destination):
         lines += ["- "+path_text(o["id"]) for o in graph["occurrences"] if o["person"]==pid]
         lines += ["","## Events"]
         for ev in data["events"]:
-            if ev["person"]==pid:
+            if ev["person"]==pid or pid in ev.get("participants",[]):
                 a=assertions[ev["assertion"]]
                 lines.append("- "+ev["kind"]+": "+", ".join(str(ev.get(k,"")) for k in ("date","place","detail"))+" — "+a["status"]+" ("+a["id"]+")")
         lines += ["","## Relationships"]
@@ -74,8 +74,14 @@ def write_dossiers(data, graph, destination):
     for q in data["questions"]:
         lines += ["","## "+q["id"]+" — "+q["question"],q["state"]+" | Next: "+q["next_step"]]
     write(Path("Questions.md"),lines)
+    lines=["# Manual consultation register","","Prepared requests have not been sent by this software."]
+    for q in data["questions"]:
+        for r in q.get("manual_requests",[]):
+            lines += ["","## "+q["id"]+" / "+r["id"],r["state"]+" — "+r["objective"],"Archive: "+r["archive"],"Reference: "+r["reference"],"Action: "+r["action"]]
+            lines += ["- "+str(h) for h in r.get("history",[])]
+    write(Path("Manual_consultations.md"),lines)
     lines=["# Research activity log"]
     for a in data["activities"]:
         lines += ["","## "+a["id"]+" · "+a["date"]]+["- "+k+": "+str(v) for k,v in a.items() if k not in ("id","date")]
     write(Path("Research_log.md"),lines)
-    write(Path("README.md"),["# "+data["title"],"","Private derived snapshot; do not edit as the canonical record.","","[Central research unit](branches/"+bid_path(graph["branches"][0]["id"])+"/Summary.md)","","[Questions](Questions.md) · [Research log](Research_log.md) · [Source catalogue](Sources.md)"])
+    write(Path("README.md"),["# "+data["title"],"","Private derived snapshot; do not edit as the canonical record.","","[Central research unit](branches/"+bid_path(graph["branches"][0]["id"])+"/Summary.md)","","[Questions](Questions.md) · [Research log](Research_log.md) · [Source catalogue](Sources.md) · [Manual consultations](Manual_consultations.md)"])

@@ -18,3 +18,10 @@ project.json
 research.json
 *.html
 !genealogy_framework/assets/explorer.html
+*.originals/
+*.original.ged
+*.backup.zip
+*.packet.json
+*.proposal.json
+*.review.json
+*.notes.json

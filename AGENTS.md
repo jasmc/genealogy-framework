@@ -16,3 +16,5 @@ Before changing a project:
 Branch rule: generation zero is the selected root. Every three parent-child edges (configurable) identify a new branch. Same ancestor within the same parent research unit shares its dossier; preserve every path, and use the same person ID everywhere. Missing positions are gaps, not people. A probable path remains conditional.
 
 See docs/RESEARCH_STANDARD.md, docs/DATA_MODEL.md and agents/ROLES.md.
+
+For executable coordination, use docs/OPERATIONS.md: dispatch a scope, produce a proposal, obtain an independent review, apply the accepted result transactionally, verify originals/derived outputs and record the next step. Do not edit historical activities or retired identifiers. Keep source originals in the private vault; use backup/restore and never commit generated data. The optional local adapter is operator-selected and may receive sensitive records; no network or data-sharing consent is implied by a research packet. Manual request preparation is not proof of sending.

@@ -46,6 +46,11 @@ def import_text(text, title="Imported genealogy", root_xref=None):
     data["sources"].append({"id":"S000001","title":"Imported GEDCOM (unverified)","kind":"inherited_tree",
                             "notes":"An inherited digital tree is not independent documentary proof."})
     gids, sids, family_type = {}, {}, {}
+    stable=[r.first("_GFID") for r in records if r.tag=="INDI" and r.first("_GFID")]
+    if len(stable)!=len(set(stable)):
+        raise ValueError("Duplicate framework person ID in GEDCOM")
+    stable={x for x in stable if re.fullmatch(r"P[A-Za-z0-9_.-]*",x)}
+    n=1
     for rec in records:
         if rec.tag == "SOUR" and rec.xref:
             sid = next_id(data,"S")
@@ -53,12 +58,17 @@ def import_text(text, title="Imported genealogy", root_xref=None):
             data["sources"].append({"id":sid,"title":rec.first("TITL") or rec.xref,
                 "kind":"inherited_tree","external_id":rec.xref})
         if rec.tag == "INDI" and rec.xref:
-            pid = next_id(data,"P")
+            pid=rec.first("_GFID")
+            if pid not in stable:
+                while f"P{n:06d}" in stable or f"P{n:06d}" in gids.values(): n+=1
+                pid=f"P{n:06d}";n+=1
             gids[rec.xref] = pid
-            names = [n.value.replace("/","").strip() for n in rec.all("NAME")]
+            names = [n.value.replace("/","").strip().replace("@@","@") for n in rec.all("NAME")]
+            def note_text(node):
+                return node.value+"".join(("\n" if c.tag=="CONT" else "")+c.value for c in node.children if c.tag in ("CONT","CONC"))
             name = names[0] if names and names[0] else f"Unnamed individual {rec.xref}"
             data["people"].append({"id":pid,"name":name,"aliases":names[1:],
-                "biography":"","external_id":rec.xref,"name_literal":rec.first("NAME"),"sex":rec.first("SEX")})
+                "biography":"\n\n".join(note_text(n) for n in rec.all("NOTE")),"external_id":rec.xref,"name_literal":rec.first("NAME"),"sex":rec.first("SEX")})
             for fam in rec.all("FAMC"):
                 pedi = fam.first("PEDI").lower()
                 family_type[(rec.xref,fam.value)] = {"adopted":"adoptive","birth":"biological","foster":"unknown","sealing":"unknown"}.get(pedi,"biological" if not pedi else "unknown")
@@ -115,6 +125,15 @@ def import_text(text, title="Imported genealogy", root_xref=None):
                 relation(gids[child],gids[p],"parent",rec,ptype)
         if len(spouses)==2:
             relation(gids[spouses[0]],gids[spouses[1]],"partner",rec)
+        if spouses:
+            for node in rec.children:
+                if node.tag in {"MARR","DIV","ENGA","MARB","MARC"}:
+                    eid=next_id(data,"E")
+                    event={"id":eid,"person":gids[spouses[0]],"participants":[gids[x] for x in spouses],
+                           "kind":{"MARR":"marriage","DIV":"divorce","ENGA":"engagement","MARB":"marriage_banns","MARC":"marriage_contract"}[node.tag],
+                           "date":node.first("DATE"),"place":node.first("PLAC"),"detail":node.value}
+                    data["events"].append(event)
+                    event["assertion"]=claim(eid,event["kind"],{k:event[k] for k in ("date","place","detail","participants")},node)
     errors=validate(data)
     if errors:
         raise ValueError("\n".join(errors))
@@ -132,7 +151,7 @@ def export_text(data, include_probable=False):
     xrefs={p:f"@I{i}@" for i,p in enumerate(people,1)}
     def clean(x):
         return str(x or "").replace("\r"," ").replace("\n"," ").replace("@","@@")
-    lines=["0 HEAD","1 SOUR GENEALOGY_FRAMEWORK","2 VERS 0.1.0","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8"]
+    lines=["0 HEAD","1 SOUR GENEALOGY_FRAMEWORK","2 VERS 0.2.0","1 GEDC","2 VERS 5.5.1","2 FORM LINEAGE-LINKED","1 CHAR UTF-8"]
     def cite(aid,level):
         a=assertions[aid]
         lines.append(f"{level} _GFSTATUS {a['status']}")
@@ -147,19 +166,25 @@ def export_text(data, include_probable=False):
     for r in data["relationships"]:
         if status_of(r,assertions) not in allowed:
             continue
-        if r["kind"]=="parent" and r["parentage"]=="biological":
-            parents[r["from"]].append(r)
+        if r["kind"]=="parent" and r["parentage"] in {"biological","adoptive"}:
+            parents[(r["from"],r["parentage"])].append(r)
         elif r["kind"]=="partner":
             partners.append(r)
     families={}
-    for c, rs in parents.items():
+    for (c,ptype), rs in parents.items():
         p=tuple(sorted(r["to"] for r in rs))
         if len(p)>2:
-            raise ValueError("GEDCOM subset cannot export more than two biological parents")
-        families.setdefault(p,{"children":{},"partner":None})["children"][c]=rs
+            raise ValueError("GEDCOM subset cannot export more than two parents per parentage type")
+        families.setdefault((ptype,p),{"children":{},"partner":None,"events":[]})["children"][c]=rs
     for r in partners:
         p=tuple(sorted((r["from"],r["to"])))
-        families.setdefault(p,{"children":{},"partner":None})["partner"]=r
+        families.setdefault(("biological",p),{"children":{},"partner":None,"events":[]})["partner"]=r
+    family_tags={"marriage":"MARR","divorce":"DIV","engagement":"ENGA","marriage_banns":"MARB","marriage_contract":"MARC"}
+    for e in data["events"]:
+        if e["kind"] in family_tags and assertions[e["assertion"]]["status"] in allowed:
+            participants=tuple(sorted(set(e.get("participants",[e["person"]]))))
+            if len(participants)==2:
+                families.setdefault(("biological",participants),{"children":{},"partner":None,"events":[]})["events"].append(e)
     famrefs={k:f"@F{i}@" for i,k in enumerate(families,1)}
     tags={"birth":"BIRT","baptism":"BAPM","christening":"CHR","death":"DEAT","burial":"BURI","residence":"RESI","occupation":"OCCU","emigration":"EMIG","immigration":"IMMI"}
     for pid,p in people.items():
@@ -176,14 +201,15 @@ def export_text(data, include_probable=False):
                 if ev.get(key):
                     lines.append(f"2 {tag} {clean(ev[key])}")
             cite(ev["assertion"],2)
-        for ps,f in families.items():
-            if pid in ps:
-                lines.append("1 FAMS "+famrefs[ps])
+        for key,f in families.items():
+            ptype,ps=key
+            if pid in ps: lines.append("1 FAMS "+famrefs[key])
             if pid in f["children"]:
-                lines.append("1 FAMC "+famrefs[ps])
-                lines.append("2 PEDI birth")
-    for ps,f in families.items():
-        lines.append(f"0 {famrefs[ps]} FAM")
+                lines.append("1 FAMC "+famrefs[key])
+                lines.append("2 PEDI "+("adopted" if ptype=="adoptive" else "birth"))
+    for key,f in families.items():
+        ptype,ps=key
+        lines.append(f"0 {famrefs[key]} FAM")
         # HUSB/WIFE are format slots, not a sex inference.
         ordered=sorted(ps,key=lambda p: (people[p].get("sex")=="F",p))
         for tag,p in zip(("HUSB","WIFE"),ordered):
@@ -195,6 +221,11 @@ def export_text(data, include_probable=False):
                 cite(r["assertion"],3)
         if f["partner"]:
             cite(f["partner"]["assertion"],1)
+        for ev in f["events"]:
+            lines.append("1 "+family_tags[ev["kind"]])
+            for k,tag in (("date","DATE"),("place","PLAC")):
+                if ev.get(k): lines.append("2 "+tag+" "+clean(ev[k]))
+            cite(ev["assertion"],2)
     for s in data["sources"]:
         lines += [f"0 {source_ids[s['id']]} SOUR","1 TITL "+clean(s["title"])]
         if s.get("locator"):

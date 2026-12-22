@@ -7,7 +7,8 @@ import re
 import tempfile
 from pathlib import Path
 from contextlib import contextmanager
-from datetime import date
+from datetime import date, datetime, timezone
+from copy import deepcopy
 
 KINDS = ("people", "relationships", "events", "sources", "assertions", "questions", "activities")
 STATUS = {"documented", "probable", "unresolved", "excluded"}
@@ -45,7 +46,7 @@ def save(path, data, expected=None):
             os.unlink(temp)
 
 @contextmanager
-def edit(path):
+def edit(path, operation="edit"):
     """Exclusive cooperative lock. Do not remove a stale lock until verified."""
     lock = Path(str(path) + ".lock")
     try:
@@ -57,11 +58,31 @@ def edit(path):
         os.close(fd)
         version = digest(path)
         data = load(path)
+        before = deepcopy(data)
         yield data
+        for key in ("activities","revision_history","identity_history","branch_history"):
+            if data.get(key,[])[:len(before.get(key,[]))] != before.get(key,[]):
+                raise ValueError("Historical records are append-only: "+key)
+        if data != before:
+            def snapshot(value):
+                return hashlib.sha256(json.dumps(value,ensure_ascii=False,sort_keys=True,separators=(",",":")).encode()).hexdigest()
+            journal=data.setdefault("revision_history",[])
+            delta=[]
+            for kind in KINDS:
+                old={x["id"]:x for x in before[kind]}; new={x["id"]:x for x in data[kind]}
+                for ident in sorted(old.keys()|new.keys()):
+                    if old.get(ident)!=new.get(ident):
+                        delta.append({"collection":kind,"id":ident,"before":old.get(ident),
+                                      "after_sha256":snapshot(new[ident]) if ident in new else None})
+            journal.append({"revision":len(journal)+1,"at":datetime.now(timezone.utc).isoformat(),
+                            "operation":operation,"previous_file_sha256":version,"changes":delta,
+                            "previous_state_sha256":snapshot(before),
+                            "state_sha256":snapshot({k:v for k,v in data.items() if k!="revision_history"})})
         errors = validate(data)
         if errors:
             raise ValueError("\n".join(errors))
-        save(path, data, expected=version)
+        if data != before:
+            save(path, data, expected=version)
     finally:
         lock.unlink(missing_ok=True)
 
@@ -78,7 +99,7 @@ def next_id(data, prefix):
 def status_of(rel, assertions):
     return assertions.get(rel.get("assertion"), {}).get("status", "unresolved")
 
-def validate(data):
+def _validate(data):
     """Structural validation; never a certification of historical accuracy."""
     errors = []
     def err(message):
@@ -127,11 +148,13 @@ def validate(data):
         if not isinstance(p.get("biography", ""), str):
             err(f"{p['id']}: biography must be text")
     for s in sources.values():
-        if s.get("kind") not in EVIDENCE_TYPES or not s.get("title"):
+        if s.get("kind") not in EVIDENCE_TYPES or not isinstance(s.get("title"),str) or not s["title"].strip():
             err(f"{s['id']}: source title and recognized kind required")
         h = s.get("sha256")
         if h and not re.fullmatch(r"[a-fA-F0-9]{64}", str(h)):
             err(f"{s['id']}: invalid SHA-256")
+        if s.get("object") and (s["object"]!=h or type(s.get("size")) is not int or s["size"]<0 or h!=h.lower()):
+            err(f"{s['id']}: inconsistent managed original metadata")
     for a in assertions.values():
         ident = a["id"]
         if a.get("status") not in STATUS:
@@ -201,15 +224,19 @@ def validate(data):
     for ev in ix["events"].values():
         if ev.get("person") not in people or not ev.get("kind"):
             err(f"{ev['id']}: invalid event person or kind")
-        for field in ("date","place"):
+        participants=ev.get("participants",[])
+        if not isinstance(participants,list) or any(p not in people for p in participants):
+            err(f"{ev['id']}: unknown event participant")
+        for field in ("date","place","detail"):
             if field in ev and not isinstance(ev[field], str):
                 err(f"{ev['id']}: {field} must preserve literal text")
         a = assertions.get(ev.get("assertion"), {})
         if a.get("subject") != ev["id"] or a.get("predicate") != ev.get("kind"):
             err(f"{ev['id']}: missing matching event assertion")
     for q in ix["questions"].values():
-        if q.get("state") not in TASK_STATUS or not q.get("question") or not q.get("next_step"):
+        if q.get("state") not in TASK_STATUS or not all(isinstance(q.get(k),str) and q[k].strip() for k in ("question","next_step")):
             err(f"{q['id']}: invalid research question")
+        if not isinstance(q.get("people",[]),list): err(f"{q['id']}: people must be an array")
         for p in q.get("people", []):
             if p not in people:
                 err(f"{q['id']}: unknown person {p}")
@@ -249,3 +276,38 @@ def warnings(data):
             if c and p and max(p) >= min(c):
                 out.append(f"{r['id']}: parent born on/after child")
     return out
+
+def validate(data):
+    """Return structural diagnostics, including malformed types, instead of crashing."""
+    try:
+        errors=_validate(data)
+        if errors: return errors
+        for key in ("revision_history","identity_history","branch_history"):
+            if key in data and (not isinstance(data[key],list) or not all(isinstance(x,dict) for x in data[key])):
+                errors.append(key+" must be a list of records")
+        for i, rev in enumerate(data.get("revision_history",[]),1):
+            if rev.get("revision")!=i or not rev.get("operation") or not rev.get("at"):
+                errors.append("Invalid revision history sequence")
+            for key in ("previous_file_sha256","previous_state_sha256","state_sha256"):
+                if not isinstance(rev.get(key),str) or not re.fullmatch(r"[a-f0-9]{64}",rev[key]):
+                    errors.append("Invalid revision digest")
+        for q in data["questions"]:
+            if not isinstance(q.get("manual_requests",[]),list):
+                errors.append(q["id"]+": invalid manual requests"); continue
+            for m in q.get("manual_requests",[]):
+                if not isinstance(m,dict) or not all(isinstance(m.get(k),str) and m[k].strip() for k in ("id","archive","reference","recipient","objective","action","state")):
+                    errors.append(q["id"]+": invalid manual request")
+                elif m["state"] not in {"prepared","sent","awaiting_response","received","closed","cancelled"}:
+                    errors.append(q["id"]+": invalid manual request state")
+        aliases=data.get("identity_aliases",{})
+        if not isinstance(aliases,dict):
+            errors.append("identity_aliases must be a mapping")
+        else:
+            people=index(data,"people")
+            retired=set(data.get("retired_ids",[]))
+            for old,new in aliases.items():
+                if old not in retired or new not in people:
+                    errors.append("Identity alias must map a retired ID to a current person")
+        return errors
+    except (TypeError,KeyError,AttributeError,ValueError) as exc:
+        return ["Malformed dataset field: "+str(exc)]

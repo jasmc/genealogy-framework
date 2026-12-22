@@ -39,3 +39,9 @@ Keep one canonical dataset; never replace newer contributions without comparing 
 ## Privacy and publication
 
 Store real family data away from the framework repository. Review living-person information and archival restrictions before any export or sharing. Offline HTML is a complete private snapshot, not anonymized by collapsing a branch. Keep source originals and private backups in a controlled location; do not expose them via public links.
+
+## Coverage and collateral strategy
+
+At each frontier, trace parents as far as the documentary chain supports; test siblings, half-siblings, parents' siblings and relevant collateral relatives when they distinguish identities, establish context or resolve hypotheses. Record all children of the relevant couple, including infant deaths, then stop descendant expansion unless a clear evidentiary question warrants further work. Preserve known relationship types and aliases. For every question record the exact next test and scope, and for every consultation specify whether located, read, partially read, inaccessible or not located in the covered interval. A task may be completed while the wider branch remains open.
+
+The portable workflow enforces structured interval reservations, record fingerprints, add/replace batches and independent proposal review. It separates manual prepared requests from actual external requests, and preserves original artifacts under content-addressed storage with a shared source catalogue and verified backups. These controls support (but do not replace) historical evaluation and privacy review.

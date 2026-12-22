@@ -165,6 +165,13 @@
           },
           "detail": {
             "type": "string"
+          },
+          "participants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+            }
           }
         }
       }
@@ -207,6 +214,26 @@
             "type": "string"
           },
           "locator": {
+            "type": "string"
+          },
+          "object": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "original_filename": {
+            "type": "string"
+          },
+          "archive": {
+            "type": "string"
+          },
+          "reference": {
+            "type": "string"
+          },
+          "transcription": {
             "type": "string"
           }
         }
@@ -328,6 +355,91 @@
           },
           "priority": {
             "type": "number"
+          },
+          "structured_scope": {
+            "type": "object",
+            "required": [
+              "archive",
+              "series",
+              "start",
+              "end",
+              "objective"
+            ],
+            "properties": {
+              "archive": {
+                "type": "string"
+              },
+              "series": {
+                "type": "string"
+              },
+              "start": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "end": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "objective": {
+                "type": "string"
+              }
+            }
+          },
+          "claimed_at": {
+            "type": "string"
+          },
+          "manual_requests": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "archive",
+                "reference",
+                "recipient",
+                "objective",
+                "action",
+                "state",
+                "history"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+                },
+                "archive": {
+                  "type": "string"
+                },
+                "reference": {
+                  "type": "string"
+                },
+                "recipient": {
+                  "type": "string"
+                },
+                "objective": {
+                  "type": "string"
+                },
+                "action": {
+                  "type": "string"
+                },
+                "state": {
+                  "enum": [
+                    "prepared",
+                    "sent",
+                    "awaiting_response",
+                    "received",
+                    "closed",
+                    "cancelled"
+                  ]
+                },
+                "history": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            }
           }
         }
       }
@@ -374,7 +486,117 @@
           },
           "scope": {
             "type": "string"
+          },
+          "structured_scope": {
+            "anyOf": [
+              {
+                "type": "object",
+                "required": [
+                  "archive",
+                  "series",
+                  "start",
+                  "end",
+                  "objective"
+                ],
+                "properties": {
+                  "archive": {
+                    "type": "string"
+                  },
+                  "series": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "end": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "objective": {
+                    "type": "string"
+                  }
+                }
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "branch": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "review": {
+            "type": "object"
+          },
+          "changed_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+            }
+          },
+          "proposal_sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
           }
+        }
+      }
+    },
+    "retired_ids": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+      },
+      "uniqueItems": true
+    },
+    "identity_aliases": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[A-Za-z][A-Za-z0-9_.-]*$"
+      }
+    },
+    "revision_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "identity_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "branch_history": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
+    "import_original": {
+      "type": "object",
+      "required": [
+        "sha256",
+        "size"
+      ],
+      "properties": {
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$"
+        },
+        "size": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

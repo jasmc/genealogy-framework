@@ -73,10 +73,32 @@ Run regression tests:
 python -m unittest discover -s tests -v
 ```
 
-## Current scope (v0.1)
+## Current scope (v0.2)
 
-This is a functioning foundation, not a finished professional genealogy application. The GEDCOM adapter supports a limited normalized subset and preserves the original import separately; it is **not lossless round-trip interchange**, nor is it a conformance claim. Parentage defaults to biological for ordinary imported family records when no explicit type is specified, and remains probable pending review. GEDCOM export excludes unconfirmed links unless explicitly enabled, excludes non-biological parent links, and does not carry every assertion, activity, custom tag or rich family event. Canonical JSON is authoritative. The supplied validator verifies structure and some date contradictions, not genealogical proof. AI roles are operational instructions, not automatically running agents. No external archive connector is bundled. Offline viewer notes are session-only and manually exportable. Consult the roadmap before using for complex projects.
+The core generalized local-first workflow is implemented. GEDCOM interchange is a conservative subset, now supporting common individual/family events, explicit adoptive parentage, and framework person IDs. The original imported file is retained byte-for-byte; canonical JSON plus original files is the lossless project backup. Normalized GEDCOM export is **not** a lossless representation of arbitrary GEDCOM or the full research model (unsupported tags, some relationships and metadata remain in the canonical dataset or original). Imported claims remain probable until documentary review. No formal full GEDCOM conformance claim is made.
+
+The validator checks structure, consistency and provenance fields, not historical truth. Scope detection compares standardized archive/series IDs and inclusive numeric intervals; variant identifiers need reconciliation. Agent dispatch/review is executable and adapter-ready, but no external provider or autonomous archive crawler is included. Reviewer identity is operator-supplied, not cryptographic authentication. Private browser notes can be imported/exported but do not modify genealogy. See the roadmap for remaining production-grade interoperability, performance and platform-specific integration.
 
 ## Privacy
 
 Do not commit data, original scans, transcripts, credentials, personal notes or generated real-family HTML here. Keep authentic datasets in a distinct private directory or repository with appropriate access controls. The included ignore rules help prevent mistakes but are not a security boundary. Review staged files before every commit.
+
+## Complete research workflow (v0.2)
+
+```sh
+python -m examples.demo_workflow /tmp/genealogy-fictional-demo
+```
+
+This creates a **fictional** private workspace, ingests a document, reserves an interval, creates a research packet and proposal, independently reviews the proposal, updates the canonical data, generates dossiers and an HTML explorer, and verifies a complete backup and restoration.
+
+For real projects, read [Operational guide](docs/OPERATIONS.md) before importing. New commands cover:
+
+- guarded record batches and revision fingerprints;
+- source ingestion, integrity checks, original GEDCOM recovery, verified backup and restore;
+- branch-reconciliation reports, explicit reviewed identity merges, evidence and common-ancestor reports;
+- structured interval reservations, previous coverage, manual consultation records;
+- model-agnostic scoped work packets, proposals, independent review, stale-record rejection and explicitly invoked local adapters.
+
+A work packet may contain personal data; do not transmit it without authorization. The framework does not automatically invoke an LLM, contact an archive, or send private data. An optional adapter is selected and explicitly acknowledged by the operator. Run-cycle orchestrates distinct researcher and reviewer roles using configured local executables, with application opt-in.
+
+The optional browser smoke test is run in CI with a Chromium installation; local Python tests and JavaScript syntax validation do not replace browser visual/accessibility testing.

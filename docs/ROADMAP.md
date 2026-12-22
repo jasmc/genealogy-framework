@@ -1,23 +1,22 @@
 # Development roadmap
 
-## v0.1: implemented foundation
-- Canonical JSON model, schema and fictional dataset
-- Explicit evidence states and validation; documented/provisional ancestry
-- Recursive branch derivation with pedigree-collapse handling
-- CLI, conservative GEDCOM subset, CSV and portable explorer
-- Research claim/log operations with cooperative locking, heuristic question recommendations, derived branch dossiers
-- Agent operating protocol, local regression suite, CI configuration
+## v0.2: generalized research workflow
+- Canonical JSON, schema, stable identity, recursive branch derivation, evidence-linked assertions and provisional paths.
+- Original-file catalogue ingestion with checksum-addressed storage, verified backup and restoration.
+- Guarded record batches, append-only cooperative revision journal, reviewed merges, retired ID aliases and branch reconciliation.
+- Evidence-conflict reports, conservative date ranges, repeated/common ancestor paths, generation and gap exports.
+- Structured archive intervals, scope conflict prevention, fair branch-frontier recommendation and manual consultation register.
+- Scoped researcher packets, model-agnostic adapter interface, reviewed proposals with optimistic record-level conflict checks and no automatic external contact.
+- Broader GEDCOM individual/family-event/adoptive subset and byte-identical recovery of the original file.
+- Offline concentric/traditional explorer, gap/ancestor/source views, session note import/export, rendering guard and mobile layout.
+- End-to-end synthetic demonstration, regression tests, package build, optional browser CI and privacy guard.
 
-## Next: strengthen the research engine
-- Immutable activity journal and retired-ID/alias registry; entity merge review with complete provenance
-- Strict full schema validation, evidence conflict reports, inferential date ranges and place history
-- Semantic scope overlap and fair branch-frontier scheduler
-- Persisted branch-reference reconciliation after topology changes
-- Original-file catalogue ingestion with integrity manifests and verified deduplication
-- Full-fidelity GEDCOM 7 and broader family/event interoperability, with conformance fixtures
-- Richer explorer rendering for very large trees, gaps, uncertain-path visualization and isolated notes import
-- International archival provider adapters and documented transcription review
-- Model-agnostic agent execution interface with explicit permissions, independent review and no automated contact
-- Reproducible privacy/security review and accessibility tests
+## Optional future extensions
 
-A real-family migration is separate private work. Do not include any actual family information in this repository. Before migration, validate exact identity and source references and retain the original dataset; do not imply the interchange adapter is lossless.
+- Formal conformance tests for full GEDCOM 7 and other formats, explicit preservation of unsupported records during normalized export, nuanced family grouping.
+- Geographic and jurisdiction-specific archive connectors, with explicit user permissions, network boundaries, transcription review and provider-specific tests.
+- Trusted identity/signature validation and distributed transactional persistence for large research teams; the current local JSON safeguards are cooperative.
+- Performance profiling on large fictional pedigrees, virtualized rendering and further visual/accessibility audits.
+- Richer place-name history, multilingual templates and automated semantic scope reconciliation. No archive availability or historical claim is asserted merely because software tests pass.
+
+A real-family migration remains a separate private task. Do not add authentic family information to this repository. Verify all real IDs, evidence and source references privately, retain the original input and verified backups.
