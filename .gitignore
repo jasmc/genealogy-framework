@@ -18,6 +18,7 @@ project.json
 research.json
 *.html
 !genealogy_framework/assets/explorer.html
+!examples/explorer.html
 *.originals/
 *.original.ged
 *.backup.zip

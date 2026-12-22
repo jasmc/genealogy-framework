@@ -11,10 +11,12 @@ The framework's primary purpose is to give AI agents a shared research methodolo
 | [AGENTS.md](AGENTS.md) | Mandatory instructions for all research agents |
 | [Rules](rules/CORE.md) | Evidence, identity, branches, collaboration and privacy |
 | [Agents](agents/README.md) | Nine specialist role prompts |
-| [Skills](skills/README.md) | Thirteen reusable, task-specific SKILL.md guides |
+| [Skills](skills/README.md) | Fourteen reusable, task-specific SKILL.md guides |
+| [Portuguese archives](skills/genealogy-portuguese-archives/SKILL.md) | Dedicated guide to Digitarq, regional archives, civil and parish records, and original-document searches |
 | [Workflows](workflows/README.md) | Private project initiation, research, coordination, independent review and maintenance |
 | [Templates](templates/README.md) | Person profiles, sources, assertions, research coverage, branch dossiers and review decisions |
 | [Research Standard](docs/RESEARCH_STANDARD.md) | Full scientific/documentary rationale for the method |
+| [Implementation map](docs/IMPLEMENTATION_MAP.md) | Full research-plan coverage and implementation boundaries |
 | [Optional toolkit](docs/OPERATIONS.md) | Python data handling, evidence, reconciliation, visualization and recovery |
 
 ## How to use this repository with an AI service
@@ -34,6 +36,9 @@ The role prompts and skills are **provider-neutral Markdown**. Use them as direc
 
 **Research**
 > Use the branch-researcher role and archive-search, source-catalogue and evidence-evaluation skills. Investigate only the assigned branch/question and agreed archive interval. Check earlier searches; preserve documentary evidence and identify the next precise record. Return a reviewed-ready proposal, not unaudited tree changes.
+
+**Portuguese archives**
+> Use the archival-researcher role, genealogy-portuguese-archives skill and Portuguese archive research workflow. Identify the historical parish, find the relevant register in an official archive, inspect the permitted images, transcribe and cite the act, and report actual coverage and the next interval.
 
 **Review**
 > Use the critical-reviewer role independently. Examine the permitted underlying source, challenge alternate identity hypotheses and claim status, and return a claim-level accept/revise/reject decision. Keep uncertain links conditional.
@@ -59,7 +64,9 @@ python -m genealogy_framework branches examples/synthetic.json --include-probabl
 python -m genealogy_framework export-html examples/synthetic.json --include-probable -o /tmp/genealogy.html
 ```
 
-Open the HTML locally. It embeds the entire dataset and must remain private if the input is real. It includes concentric/traditional trees, branch navigation, shared ancestral occurrences, gaps, person/source profiles, research questions and notes import/export.
+**Try both tree layouts:** download the [fictional HTML explorer](examples/explorer.html) and open it locally (GitHub displays HTML source rather than running it). The sample is generated from the entirely fictional dataset; select Circles or Traditional.
+
+Open the HTML locally. It embeds the entire dataset and must remain private if the input is real. It includes concentric/traditional trees, branch navigation, shared ancestral occurrences, gaps, person/source profiles, research questions, chronology, recorded-place browsing and notes import/export.
 
 For the full fictional walkthrough:
 

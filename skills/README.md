@@ -8,6 +8,7 @@ Each directory has a `SKILL.md` with descriptive metadata and a procedural guide
 | [genealogy-branch-planning](genealogy-branch-planning/SKILL.md) | Recursive branches, occurrence paths, frontier gaps |
 | [genealogy-coordinate](genealogy-coordinate/SKILL.md) | Assignments, scope overlaps and branch rotation |
 | [genealogy-archive-search](genealogy-archive-search/SKILL.md) | Documentary discovery and actual coverage |
+| [genealogy-portuguese-archives](genealogy-portuguese-archives/SKILL.md) | Portuguese archival catalogues, parish/civil records and targeted documentary research |
 | [genealogy-source-catalogue](genealogy-source-catalogue/SKILL.md) | Source metadata, preservation and deduplication |
 | [genealogy-transcription](genealogy-transcription/SKILL.md) | Literal record transcription and uncertainty |
 | [genealogy-evidence-evaluation](genealogy-evidence-evaluation/SKILL.md) | Claim evaluation and hypotheses |

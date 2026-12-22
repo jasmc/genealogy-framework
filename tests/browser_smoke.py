@@ -32,6 +32,10 @@ def run():
             assert page.locator("#view .branch").count()>0
             page.get_by_role("button",name="Sources",exact=True).click()
             assert page.locator("#view .event").count()>0
+            page.get_by_role("button",name="Chronology",exact=True).click()
+            assert page.locator("#view .event").count()==5
+            page.get_by_role("button",name="Places",exact=True).click()
+            assert page.locator("#view h3").count()==3
             page.locator("#search").fill("Example Person 08")
             page.locator("#results button").first.click()
             assert page.locator("#profile h2").inner_text()=="Example Person 08"

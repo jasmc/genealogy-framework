@@ -231,7 +231,53 @@
       "assertion": "A000016"
     }
   ],
-  "events": [],
+  "events": [
+    {
+      "id": "E000001",
+      "person": "P000001",
+      "kind": "birth",
+      "date": "1970-01-01",
+      "place": "Fictional cloud island A",
+      "detail": "Entirely invented demonstration event.",
+      "assertion": "A000901"
+    },
+    {
+      "id": "E000002",
+      "person": "P000002",
+      "kind": "birth",
+      "date": "1941-04-03",
+      "place": "Fictional cloud island A",
+      "detail": "Entirely invented demonstration event.",
+      "assertion": "A000902"
+    },
+    {
+      "id": "E000003",
+      "person": "P000003",
+      "kind": "birth",
+      "date": "1943-10-12",
+      "place": "Fictional cloud island B",
+      "detail": "Entirely invented demonstration event.",
+      "assertion": "A000903"
+    },
+    {
+      "id": "E000004",
+      "person": "P000008",
+      "kind": "birth",
+      "date": "about 1850",
+      "place": "Fictional cloud island B",
+      "detail": "Entirely invented demonstration event.",
+      "assertion": "A000904"
+    },
+    {
+      "id": "E000005",
+      "person": "P000009",
+      "kind": "residence",
+      "date": "",
+      "place": "Fictional cloud island C",
+      "detail": "Entirely invented demonstration event.",
+      "assertion": "A000905"
+    }
+  ],
   "sources": [
     {
       "id": "S000001",
@@ -478,6 +524,96 @@
           "source": "S000001",
           "role": "supports",
           "locator": "Demo assertion 16"
+        }
+      ]
+    },
+    {
+      "id": "A000901",
+      "subject": "E000001",
+      "predicate": "birth",
+      "value": {
+        "date": "1970-01-01",
+        "place": "Fictional cloud island A"
+      },
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Fictional event 1"
+        }
+      ]
+    },
+    {
+      "id": "A000902",
+      "subject": "E000002",
+      "predicate": "birth",
+      "value": {
+        "date": "1941-04-03",
+        "place": "Fictional cloud island A"
+      },
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Fictional event 2"
+        }
+      ]
+    },
+    {
+      "id": "A000903",
+      "subject": "E000003",
+      "predicate": "birth",
+      "value": {
+        "date": "1943-10-12",
+        "place": "Fictional cloud island B"
+      },
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Fictional event 3"
+        }
+      ]
+    },
+    {
+      "id": "A000904",
+      "subject": "E000004",
+      "predicate": "birth",
+      "value": {
+        "date": "about 1850",
+        "place": "Fictional cloud island B"
+      },
+      "status": "probable",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Fictional event 4"
+        }
+      ]
+    },
+    {
+      "id": "A000905",
+      "subject": "E000005",
+      "predicate": "residence",
+      "value": {
+        "date": "",
+        "place": "Fictional cloud island C"
+      },
+      "status": "probable",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Fictional event 5"
         }
       ]
     }

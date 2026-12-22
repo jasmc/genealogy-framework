@@ -6,6 +6,7 @@ These workflows are **research procedures for AI agents and human researchers**,
 |---|---|---|
 | [Initialize project](initialize-project.md) | Starting from a person, imported tree or legacy files | Private canonical dataset, root, source register, branch frontier and verified backup exist |
 | [Research session](research-session.md) | A focused question needs documentary work | Actual coverage, reviewed claims/negative result and explicit restart point recorded |
+| [Portuguese archive research](portuguese-archive-research.md) | A research question involves Portuguese historical records | Verified acts or bounded search results, reviewed evidence and precise next interval |
 | [Parallel research](parallel-research.md) | Several branches or independent agents can progress | Disjoint scopes, review assignments, reconciled changes and updated task map |
 | [Review and integrate](review-and-integrate.md) | A researcher proposes new evidence or a change | Independent decision, guarded application, updated outputs and next steps |
 | [Manual consultation](manual-consultation.md) | Human action or access is required | Request prepared or true action/result recorded, with separate unresolved steps |

@@ -7,6 +7,7 @@ description: Plan and execute bounded genealogy searches in original civil, reli
 
 1. Identify one proof question, relevant person/couple IDs and alternative candidates. Read known events, source citations, aliases, prior searches and scope ownership.
 2. Determine historical jurisdiction, relevant records and date window from evidence. Prefer appropriate original acts (birth/baptism, marriage, death/burial), then related records and collaterals useful to distinguish candidates. Select a collection and discriminating record.
+For Portuguese records, apply the specialist [Portuguese archives](../genealogy-portuguese-archives/SKILL.md) skill.
 3. Search permitted catalogues, indexes, books/images and variant spellings. Keep catalogue location separate from actual document reading; cite precise observed call number, act, folio/image, URL or unavailable locator.
 4. Catalogue lawful original/reproduction once via [source catalogue](../genealogy-source-catalogue/SKILL.md); obtain literal transcription and assess alternatives rather than treating a name match as identity.
 5. Log actual covered images/pages/dates, method, variants, visibility and access restrictions. Distinguish not located in the examined interval, partial, unavailable and illegible. Record what would discriminate candidates next.
