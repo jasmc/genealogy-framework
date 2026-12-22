@@ -1,0 +1,499 @@
+{
+  "schema_version": 1,
+  "title": "Fictional cloud-island pedigree",
+  "root": "P000001",
+  "branch_interval": 3,
+  "people": [
+    {
+      "id": "P000001",
+      "name": "Example Person 01",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000002",
+      "name": "Example Person 02",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000003",
+      "name": "Example Person 03",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000004",
+      "name": "Example Person 04",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000005",
+      "name": "Example Person 05",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000006",
+      "name": "Example Person 06",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000007",
+      "name": "Example Person 07",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000008",
+      "name": "Example Person 08",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000009",
+      "name": "Example Person 09",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000010",
+      "name": "Example Person 10",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000011",
+      "name": "Example Person 11",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000012",
+      "name": "Example Person 12",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000013",
+      "name": "Example Person 13",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000014",
+      "name": "Example Person 14",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000015",
+      "name": "Example Person 15",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    },
+    {
+      "id": "P000016",
+      "name": "Example Person 16",
+      "aliases": [],
+      "biography": "Invented for software demonstrations; not a real person."
+    }
+  ],
+  "relationships": [
+    {
+      "id": "R000001",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000001",
+      "to": "P000002",
+      "assertion": "A000001"
+    },
+    {
+      "id": "R000002",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000001",
+      "to": "P000003",
+      "assertion": "A000002"
+    },
+    {
+      "id": "R000003",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000002",
+      "to": "P000004",
+      "assertion": "A000003"
+    },
+    {
+      "id": "R000004",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000002",
+      "to": "P000005",
+      "assertion": "A000004"
+    },
+    {
+      "id": "R000005",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000003",
+      "to": "P000006",
+      "assertion": "A000005"
+    },
+    {
+      "id": "R000006",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000003",
+      "to": "P000007",
+      "assertion": "A000006"
+    },
+    {
+      "id": "R000007",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000004",
+      "to": "P000008",
+      "assertion": "A000007"
+    },
+    {
+      "id": "R000008",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000004",
+      "to": "P000009",
+      "assertion": "A000008"
+    },
+    {
+      "id": "R000009",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000005",
+      "to": "P000010",
+      "assertion": "A000009"
+    },
+    {
+      "id": "R000010",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000005",
+      "to": "P000011",
+      "assertion": "A000010"
+    },
+    {
+      "id": "R000011",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000006",
+      "to": "P000012",
+      "assertion": "A000011"
+    },
+    {
+      "id": "R000012",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000006",
+      "to": "P000013",
+      "assertion": "A000012"
+    },
+    {
+      "id": "R000013",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000007",
+      "to": "P000014",
+      "assertion": "A000013"
+    },
+    {
+      "id": "R000014",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000007",
+      "to": "P000008",
+      "assertion": "A000014"
+    },
+    {
+      "id": "R000015",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000008",
+      "to": "P000015",
+      "assertion": "A000015"
+    },
+    {
+      "id": "R000016",
+      "kind": "parent",
+      "parentage": "biological",
+      "from": "P000009",
+      "to": "P000016",
+      "assertion": "A000016"
+    }
+  ],
+  "events": [],
+  "sources": [
+    {
+      "id": "S000001",
+      "title": "Synthetic evidence register (fictional)",
+      "kind": "secondary",
+      "locator": "Demo record only; no external archive"
+    }
+  ],
+  "assertions": [
+    {
+      "id": "A000001",
+      "subject": "R000001",
+      "predicate": "parent",
+      "value": "P000002",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 1"
+        }
+      ]
+    },
+    {
+      "id": "A000002",
+      "subject": "R000002",
+      "predicate": "parent",
+      "value": "P000003",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 2"
+        }
+      ]
+    },
+    {
+      "id": "A000003",
+      "subject": "R000003",
+      "predicate": "parent",
+      "value": "P000004",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 3"
+        }
+      ]
+    },
+    {
+      "id": "A000004",
+      "subject": "R000004",
+      "predicate": "parent",
+      "value": "P000005",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 4"
+        }
+      ]
+    },
+    {
+      "id": "A000005",
+      "subject": "R000005",
+      "predicate": "parent",
+      "value": "P000006",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 5"
+        }
+      ]
+    },
+    {
+      "id": "A000006",
+      "subject": "R000006",
+      "predicate": "parent",
+      "value": "P000007",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 6"
+        }
+      ]
+    },
+    {
+      "id": "A000007",
+      "subject": "R000007",
+      "predicate": "parent",
+      "value": "P000008",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 7"
+        }
+      ]
+    },
+    {
+      "id": "A000008",
+      "subject": "R000008",
+      "predicate": "parent",
+      "value": "P000009",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 8"
+        }
+      ]
+    },
+    {
+      "id": "A000009",
+      "subject": "R000009",
+      "predicate": "parent",
+      "value": "P000010",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 9"
+        }
+      ]
+    },
+    {
+      "id": "A000010",
+      "subject": "R000010",
+      "predicate": "parent",
+      "value": "P000011",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 10"
+        }
+      ]
+    },
+    {
+      "id": "A000011",
+      "subject": "R000011",
+      "predicate": "parent",
+      "value": "P000012",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 11"
+        }
+      ]
+    },
+    {
+      "id": "A000012",
+      "subject": "R000012",
+      "predicate": "parent",
+      "value": "P000013",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 12"
+        }
+      ]
+    },
+    {
+      "id": "A000013",
+      "subject": "R000013",
+      "predicate": "parent",
+      "value": "P000014",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 13"
+        }
+      ]
+    },
+    {
+      "id": "A000014",
+      "subject": "R000014",
+      "predicate": "parent",
+      "value": "P000008",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 14"
+        }
+      ]
+    },
+    {
+      "id": "A000015",
+      "subject": "R000015",
+      "predicate": "parent",
+      "value": "P000015",
+      "status": "documented",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 15"
+        }
+      ]
+    },
+    {
+      "id": "A000016",
+      "subject": "R000016",
+      "predicate": "parent",
+      "value": "P000016",
+      "status": "probable",
+      "reason": "Synthetic test fixture; no real-world claim.",
+      "evidence": [
+        {
+          "source": "S000001",
+          "role": "supports",
+          "locator": "Demo assertion 16"
+        }
+      ]
+    }
+  ],
+  "questions": [
+    {
+      "id": "Q000001",
+      "people": [
+        "P000009",
+        "P000016"
+      ],
+      "question": "Can the hypothetical second parent be distinguished?",
+      "state": "open",
+      "next_step": "Compare two invented test documents.",
+      "branch": "B:P000001/P000009"
+    }
+  ],
+  "activities": []
+}
