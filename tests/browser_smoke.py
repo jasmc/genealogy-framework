@@ -17,11 +17,15 @@ def run():
             assert page.locator("#profile h2").inner_text()=="Example Person 01"
             assert page.locator("#view svg").count()==1
             page.get_by_role("button",name="Traditional",exact=True).click()
-            assert page.locator("#view svg rect.node").count()>0
-            page.locator("#view svg rect.node").nth(1).click()
+            nodes=page.locator("#view svg rect.node")
+            expanded=nodes.count()
+            assert expanded>1
+            nodes.nth(1).click()
             assert page.locator("#profile h2").inner_text()!="Example Person 01"
             page.get_by_role("button",name="Collapse ancestry").click()
+            assert nodes.count()<expanded
             page.get_by_role("button",name="Expand all").click()
+            assert nodes.count()==expanded
             page.get_by_role("button",name="Branches",exact=True).click()
             assert page.locator("#view .branch").count()==8
             page.get_by_role("button",name="Research",exact=True).click()
@@ -33,7 +37,9 @@ def run():
             page.get_by_role("button",name="Sources",exact=True).click()
             assert page.locator("#view .event").count()>0
             page.get_by_role("button",name="Chronology",exact=True).click()
-            assert page.locator("#view .event").count()==5
+            # Each event card also contains citation boxes styled as .event.
+            assert page.locator("#view > .event").count()==5
+            assert page.locator("#view > .event > .event").count()==5
             page.get_by_role("button",name="Places",exact=True).click()
             assert page.locator("#view h3").count()==3
             page.locator("#search").fill("Example Person 08")
